@@ -1,0 +1,6 @@
+torch
+numpy
+tiktoken
+datasets<3
+tqdm
+wandb
