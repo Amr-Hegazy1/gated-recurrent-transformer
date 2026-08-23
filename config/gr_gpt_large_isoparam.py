@@ -1,13 +1,13 @@
-# RecurrentGPT Large, isoParam regime: 3+30x6+3.
+# GR-GPT Large, isoParam regime: 3+30x6+3.
 # 36 unique blocks, 186 block executions per forward pass, ~774M parameters.
 # Matched against the 36L GPT-2 large baseline; Table 1.
 #
-#   torchrun --standalone --nproc_per_node=2 train.py config/recurrentgpt_large_isoparam.py
+#   torchrun --standalone --nproc_per_node=2 train.py config/gr_gpt_large_isoparam.py
 
 exec(open("config/_common.py").read())
 
-out_dir = "logs/recurrentgpt-large-isoparam"
-wandb_run_name = "recurrentgpt-large-isoparam"
+out_dir = "logs/gr-gpt-large-isoparam"
+wandb_run_name = "gr-gpt-large-isoparam"
 
 batch_size = 5
 gradient_accumulation_steps = 96

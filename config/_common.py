@@ -26,9 +26,9 @@ seed = 1337
 compile = False
 
 wandb_log = False
-wandb_project = "recurrentgpt"
+wandb_project = "gr-gpt"
 
-# RecurrentGPT defaults
+# GR-GPT defaults
 prelude_injection = True
 gating = True
 gate_temperature = 1.0

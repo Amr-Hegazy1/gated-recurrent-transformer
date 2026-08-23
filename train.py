@@ -1,11 +1,11 @@
 """
-Train RecurrentGPT.
+Train GR-GPT.
 
 Values below are defaults. A config file under config/ overrides them, and
 command-line flags of the form --key=value override the config file:
 
     torchrun --standalone --nproc_per_node=2 train.py \
-        config/recurrentgpt_medium_isoflop.py --out_dir=logs/medium-isoflop
+        config/gr_gpt_medium_isoflop.py --out_dir=logs/medium-isoflop
 """
 
 from __future__ import annotations
@@ -35,8 +35,8 @@ init_from = "scratch"  # "scratch" | "resume"
 
 # logging
 wandb_log = False
-wandb_project = "recurrentgpt"
-wandb_run_name = "recurrentgpt"
+wandb_project = "gr-gpt"
+wandb_run_name = "gr-gpt"
 wandb_run_id = ""
 wandb_resume = ""
 wandb_init_timeout = 120.0

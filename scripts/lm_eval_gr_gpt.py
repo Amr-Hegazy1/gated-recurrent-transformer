@@ -1,11 +1,11 @@
 """
-Run lm-evaluation-harness against recurrentGPT checkpoints (this repo).
+Run lm-evaluation-harness against GR-GPT checkpoints (this repo).
 
 Usage (from repo root):
     # install deps (example)
     pip install -U lm-eval torch tqdm tiktoken
 
-    python scripts/lm_eval_recurrentgpt.py \
+    python scripts/lm_eval_gr_gpt.py \
         --checkpoint out/ckpt.pt \
         --tasks hellaswag,arc_easy \
         --device cuda \
@@ -123,7 +123,7 @@ def _build_tokenizer(meta_path: Optional[Path], dataset_name: Optional[str]):
             return "".join(itos[int(t)] for t in tokens)
 
         eot = stoi.get("<|endoftext|>", 0)
-        name = f"recurrentgpt-meta-{dataset_name or meta_path.parent.name}"
+        name = f"gr-gpt-meta-{dataset_name or meta_path.parent.name}"
         return encode, decode, eot, name, vocab_size
 
     enc = tiktoken.get_encoding("gpt2")
@@ -137,9 +137,9 @@ def _build_tokenizer(meta_path: Optional[Path], dataset_name: Optional[str]):
     return encode, decode, enc.eot_token, "tiktoken-gpt2", enc.n_vocab
 
 
-class RecurrentGPTLM(TemplateLM):
+class GRGPTLM(TemplateLM):
     """
-    lm-eval wrapper for this repo's recurrentGPT.
+    lm-eval wrapper for this repo's GR-GPT.
 
     Key eval-time knob:
       - recurrences: how many recurrent refinement steps to run per forward pass (maps to model(..., n=...)).
@@ -386,7 +386,7 @@ class RecurrentGPTLM(TemplateLM):
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Evaluate recurrentGPT checkpoints with lm-evaluation-harness.")
+    p = argparse.ArgumentParser(description="Evaluate GR-GPT checkpoints with lm-evaluation-harness.")
     p.add_argument("--checkpoint", required=True, help="Path to ckpt.pt or its containing directory.")
     p.add_argument("--tasks", required=True, help="Comma-separated list of lm-eval task names.")
     p.add_argument("--num_fewshot", type=int, default=0, help="Number of few-shot examples.")
@@ -407,7 +407,7 @@ def main() -> None:
     torch.manual_seed(args.seed)
 
     tasks = [t.strip() for t in args.tasks.split(",") if t.strip()]
-    lm = RecurrentGPTLM(
+    lm = GRGPTLM(
         checkpoint_path=args.checkpoint,
         device=args.device,
         dtype=args.dtype,

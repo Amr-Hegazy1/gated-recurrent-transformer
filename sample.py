@@ -1,5 +1,5 @@
 """
-Sample from a trained RecurrentGPT checkpoint.
+Sample from a trained GR-GPT checkpoint.
 
     python sample.py --out_dir=logs/medium-isoflop --recurrent_depth=4
 """

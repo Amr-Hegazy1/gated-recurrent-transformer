@@ -1,13 +1,13 @@
-# RecurrentGPT Medium, isoFLOP regime: 2+5x4+2.
+# GR-GPT Medium, isoFLOP regime: 2+5x4+2.
 # 9 unique blocks, 24 block executions per forward pass, ~124M parameters.
 # Matched against the 24L GPT-2 medium baseline; Table 1.
 #
-#   torchrun --standalone --nproc_per_node=2 train.py config/recurrentgpt_medium_isoflop.py
+#   torchrun --standalone --nproc_per_node=2 train.py config/gr_gpt_medium_isoflop.py
 
 exec(open("config/_common.py").read())
 
-out_dir = "logs/recurrentgpt-medium-isoflop"
-wandb_run_name = "recurrentgpt-medium-isoflop"
+out_dir = "logs/gr-gpt-medium-isoflop"
+wandb_run_name = "gr-gpt-medium-isoflop"
 
 batch_size = 8
 gradient_accumulation_steps = 60
