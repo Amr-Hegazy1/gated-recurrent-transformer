@@ -1,5 +1,5 @@
 """
-GR-GPT: a recurrent-depth transformer built on the nanoGPT backbone.
+GRT (Gated Recurrent Transformer): a recurrent-depth transformer built on the nanoGPT backbone.
 
 The forward pass is organised as prelude -> shared core -> coda:
 

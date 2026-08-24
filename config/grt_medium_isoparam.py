@@ -1,13 +1,13 @@
-# GR-GPT Medium, isoParam regime: 2+20x4+2.
+# GRT Medium, isoParam regime: 2+20x4+2.
 # 24 unique blocks, 84 block executions per forward pass, ~354M parameters.
 # Matched against the 24L GPT-2 medium baseline; Table 1.
 #
-#   torchrun --standalone --nproc_per_node=2 train.py config/gr_gpt_medium_isoparam.py
+#   torchrun --standalone --nproc_per_node=2 train.py config/grt_medium_isoparam.py
 
 exec(open("config/_common.py").read())
 
-out_dir = "logs/gr-gpt-medium-isoparam"
-wandb_run_name = "gr-gpt-medium-isoparam"
+out_dir = "logs/grt-medium-isoparam"
+wandb_run_name = "grt-medium-isoparam"
 
 batch_size = 8
 gradient_accumulation_steps = 60

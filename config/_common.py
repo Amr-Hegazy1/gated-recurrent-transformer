@@ -26,9 +26,9 @@ seed = 1337
 compile = False
 
 wandb_log = False
-wandb_project = "gr-gpt"
+wandb_project = "grt"
 
-# GR-GPT defaults
+# GRT defaults
 prelude_injection = True
 gating = True
 gate_temperature = 1.0

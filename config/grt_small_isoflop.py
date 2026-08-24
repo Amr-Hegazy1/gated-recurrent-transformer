@@ -1,13 +1,13 @@
-# GR-GPT Small, isoFLOP regime: 1+1x10+1.
+# GRT Small, isoFLOP regime: 1+1x10+1.
 # 3 unique blocks, 12 block executions per forward pass, ~36M parameters.
 # Matched against the 12L GPT-2 small baseline; Table 1.
 #
-#   torchrun --standalone --nproc_per_node=2 train.py config/gr_gpt_small_isoflop.py
+#   torchrun --standalone --nproc_per_node=2 train.py config/grt_small_isoflop.py
 
 exec(open("config/_common.py").read())
 
-out_dir = "logs/gr-gpt-small-isoflop"
-wandb_run_name = "gr-gpt-small-isoflop"
+out_dir = "logs/grt-small-isoflop"
+wandb_run_name = "grt-small-isoflop"
 
 batch_size = 8
 gradient_accumulation_steps = 60

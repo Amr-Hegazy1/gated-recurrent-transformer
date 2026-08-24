@@ -1,13 +1,13 @@
-# GR-GPT Large, isoFLOP regime: 1+5x6+5.
+# GRT Large, isoFLOP regime: 1+5x6+5.
 # 11 unique blocks, 36 block executions per forward pass, ~288M parameters.
 # Matched against the 36L GPT-2 large baseline; Table 1.
 #
-#   torchrun --standalone --nproc_per_node=2 train.py config/gr_gpt_large_isoflop.py
+#   torchrun --standalone --nproc_per_node=2 train.py config/grt_large_isoflop.py
 
 exec(open("config/_common.py").read())
 
-out_dir = "logs/gr-gpt-large-isoflop"
-wandb_run_name = "gr-gpt-large-isoflop"
+out_dir = "logs/grt-large-isoflop"
+wandb_run_name = "grt-large-isoflop"
 
 batch_size = 5
 gradient_accumulation_steps = 96
