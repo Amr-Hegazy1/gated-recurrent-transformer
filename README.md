@@ -1,5 +1,8 @@
 # Gated Recurrent Transformers (GRT)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2608.15062-b31b1b.svg)](https://arxiv.org/abs/2608.15062)
+[![Hugging Face Collection](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Collection-yellow)](https://huggingface.co/collections/Amr-Hegazy1/gated-recurrent-transformer-grt)
+
 Official implementation of [**Gated Recurrent Transformers: Expressive Depth
 through Recurrent Modulation**](https://arxiv.org/abs/2608.15062).
 
@@ -20,6 +23,30 @@ counterpart at matched parameters and data.
 The code is a trimmed fork of [nanoGPT](https://github.com/karpathy/nanoGPT).
 `model.py` and `train.py` cover everything reported in the paper; the config
 files under `config/` reproduce the individual runs.
+
+## Pre-trained Checkpoints
+
+Pre-trained checkpoints are available on [Hugging Face](https://huggingface.co/collections/Amr-Hegazy1/gated-recurrent-transformer-grt):
+
+| Model | Regime | Config | Params | Val Loss | Link |
+|-------|--------|--------|--------|----------|------|
+| GRT Small | isoFLOP | 1+1×10+1 | 35M | 3.14 | [🤗 Hub](https://huggingface.co/Amr-Hegazy1/grt-small-isoflop) |
+| GRT Medium | isoFLOP | 2+5×4+2 | 127M | 2.89 | [🤗 Hub](https://huggingface.co/Amr-Hegazy1/grt-medium-isoflop) |
+| GRT Medium | isoParam | 2+20×4+2 | 357M | 2.76 | [🤗 Hub](https://huggingface.co/Amr-Hegazy1/grt-medium-isoparam) |
+| GRT Large | isoFLOP | 1+5×6+5 | 293M | 2.77 | [🤗 Hub](https://huggingface.co/Amr-Hegazy1/grt-large-isoflop) |
+| GRT Large | isoParam | 3+30×6+3 | 779M | 2.65 | [🤗 Hub](https://huggingface.co/Amr-Hegazy1/grt-large-isoparam) |
+
+To load a checkpoint:
+
+```python
+import torch
+from model import GPT, GPTConfig
+
+ckpt = torch.load("ckpt.pt", map_location="cpu")
+model = GPT(GPTConfig.from_checkpoint_args(ckpt["model_args"]))
+model.load_state_dict(ckpt["model"])
+model.eval().cuda()
+```
 
 ## Layout
 
